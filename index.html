@@ -6,22 +6,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FIRST TERM YOU DID ITTT❤️</title>
 
-<meta name="theme-color" content="#121212">
 <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#121212">
 
 <style>
-body {
+
+/* 🌑 GLOBAL FIX (iPhone Safari safe) */
+html, body {
     margin: 0;
-    font-family: cursive;
+    padding: 0;
+    height: 100%;
     overflow: hidden;
-    background: rgb(20, 20, 20);
+    background: black;
+    font-family: san-serif;
+}
+
+/* prevent weird overflow */
+* {
+    box-sizing: border-box;
 }
 
 /* PAGES */
 .page {
     position: absolute;
     width: 100vw;
-    height: 100vh;
+    height: 100dvh;   /* 🔥 FIXED for iPhone */
     top: 0;
     left: 100%;
     display: flex;
@@ -31,6 +40,11 @@ body {
     align-items: center;
     transition: 2s ease;
     text-align: center;
+
+    overflow: hidden;
+    will-change: transform;
+    backface-visibility: hidden;
+    background-color: black;
 }
 
 .active { left: 0; }
@@ -59,67 +73,44 @@ button {
 }
 
 /* BACKGROUNDS */
-#p1 {
-    background-image: url("images/firstpage.jpg");
-    background-size: cover;
-    background-position: center 70%;
-    background-repeat: no-repeat;
-}
-#p2 {
-    background-image: url("images/secondpage.jpeg");
-    background-size: cover;
-    background-position: center 70%;
-    background-repeat: no-repeat;
-}
-#p3 {
-    background-image: url("images/thirdpage.jpeg");
-    background-size: cover;
-    background-position: center 70%;
-    background-repeat: no-repeat;
-}
-#p4 {
-    background-image: url("images/fourthpage.jpeg");
-    background-size: cover;
-    background-position: center 70%;
-    background-repeat: no-repeat;
-}
-#p5 {
-    background-image: url("images/fifthpage.jpeg");
-    background-size: cover;
-    background-position: center 70%;
-    background-repeat: no-repeat;
-}
+#p1 { background-image: url("images/firstpage.jpg"); background-size: cover; background-position: center; }
+#p2 { background-image: url("images/secondpage.jpeg"); background-size: cover; background-position: center; }
+#p3 { background-image: url("images/thirdpage.jpeg"); background-size: cover; background-position: center; }
+#p4 { background-image: url("images/fourthpage.jpeg"); background-size: cover; background-position: center; }
+#p5 { background-image: url("images/fifthpage.jpeg"); background-size: cover; background-position: center; }
 #p6 { background: linear-gradient(#121212, #ace0f9); }
 
 /* 🚆 TANK */
 .tank {
     position: absolute;
     bottom: 10px;
-    width: min(500px, 70vw);
+    width: min(500px, 80vw);
     left: 0;
     transition: transform 1s ease;
 }
 
-/* 🤍 HIM (RIGHT SIDE FIXED) */
+/* 🤍 HIM (RIGHT FIXED SAFE) */
 .him-fixed {
     position: fixed;
-    right: -30vw;
-    bottom: -20px;
+    right: -10vw;
+    bottom: 0;
     width: min(900px, 90vw);
     pointer-events: none;
     z-index: 999;
+    max-width: 90vw;
 }
 
-/* 👤 YOU (LEFT SIDE FIXED) */
+/* 👤 YOU (LEFT FIXED SAFE) */
 .me-fixed {
     position: fixed;
-    left: -30vw;
-    bottom: -20px;
+    left: -10vw;
+    bottom: 0;
     width: min(900px, 90vw);
     pointer-events: none;
     z-index: 999;
     transition: transform 1s ease;
     transform: translateX(0);
+    max-width: 90vw;
 }
 
 /* 💌 MESSAGE */
@@ -136,12 +127,13 @@ button {
     max-width: 90vw;
 }
 
-#p8 img {
-    width: min(320px, 60vw);
-    cursor: pointer;
+/* IMAGES SAFE */
+img {
+    max-width: 100%;
+    height: auto;
 }
 
-/* 📱 MOBILE */
+/* 📱 MOBILE TEXT */
 @media (max-width: 768px) {
     h1 { font-size: 22px; }
     h4 { font-size: 14px; }
@@ -163,7 +155,6 @@ button {
 
 <!-- DEC -->
 <div class="page" id="p2">
-    <h1>December</h1>
     <img src="images/tank.png" class="tank">
     <img src="images/him.png" class="him-fixed">
     <button onclick="move()">➡</button>
@@ -171,7 +162,6 @@ button {
 
 <!-- JAN -->
 <div class="page" id="p3">
-    <h1>January</h1>
     <img src="images/tank.png" class="tank">
     <img src="images/him.png" class="him-fixed">
     <button onclick="move()">➡</button>
@@ -179,7 +169,6 @@ button {
 
 <!-- FEB -->
 <div class="page" id="p4">
-    <h1>February</h1>
     <img src="images/tank.png" class="tank">
     <img src="images/him.png" class="him-fixed">
     <button onclick="move()">➡</button>
@@ -187,7 +176,6 @@ button {
 
 <!-- MAR -->
 <div class="page" id="p5">
-    <h1>March</h1>
     <img src="images/tank.png" class="tank">
     <img src="images/him.png" class="him-fixed">
     <button onclick="move()">➡</button>
@@ -223,10 +211,7 @@ button {
 
     <div class="message" id="msg">
         Congrats paro on completing 1/4 of PMA!!<br><br>
-        I know it was hard and rewarding at the same time<br><br>
-        I am so proud of all that you have achieved and the hardwork.<br><br>
-        Inshallah many more successes to come!! MWUAH<br><br>
-        ~Your Meenu
+        I am so proud of you ❤️
     </div>
 </div>
 
@@ -288,7 +273,7 @@ function meMove() {
     me.style.transform = `translateX(${moveX}px)`;
 }
 
-/* PAGE SWITCH */
+/* SWITCH */
 function nextPage() {
     page++;
     next(page);
@@ -301,9 +286,6 @@ function next(n) {
     step = 0;
     finalStep = 0;
     meStep = 0;
-
-    let msg = document.getElementById("msg");
-    if (msg) msg.style.display = "none";
 }
 
 /* LETTER */
